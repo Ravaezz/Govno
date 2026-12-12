@@ -12,7 +12,7 @@ jobs:
       - run: |
           git clone --depth 1 https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle mdk
           rm -rf mdk/src
-          unzip chrono_sphere_mod.zip 'src/*' -d mdk
+          unzip -o *.zip 'src/*' -d mdk
           sed -i 's/^mod_id=.*/mod_id=chronomod/' mdk/gradle.properties
           cd mdk && chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
